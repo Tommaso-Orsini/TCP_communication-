@@ -1,3 +1,4 @@
+import java.io.IOException;
 import java.net.Socket;
 
 public class Client {
@@ -8,13 +9,20 @@ public class Client {
     public Client(String nome) {
         this.nome = nome;
     }
-    int connetti(String nomeServer ;int portaServer){
 
+    int connetti(String nomeServer, int portaServer) {
+        try {
+            socket = new Socket(nomeServer, portaServer);
+            return 1;
+        } catch (IOException e) {
+            e.printStackTrace();
+            return 0;
+        }
     }
-    void scrivi(){}
 
-    void leggi(){}
+    void scrivi() {}
 
-    void chiudi(){}
+    void leggi() {}
 
+    void chiudi() {}
 }

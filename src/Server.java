@@ -2,18 +2,12 @@ import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
 
-import java.io.IOException;
-import java.net.ServerSocket;
-import java.net.Socket;
-
 public class Server {
     private ServerSocket serverSocket;
     private Socket clientSocket;
     private int porta;
-
     public Server(int porta) {
         this.porta = porta;
-
         try {
             serverSocket = new ServerSocket(porta);
         } catch (IOException e) {
@@ -29,14 +23,13 @@ public class Server {
             e.printStackTrace();
             return null;
         }
+    }
 
+    public void scrivi() {}
 
-        public void scrivi(){}
+    public void leggi() {}
 
-    public void leggi(){}
+    public void chiudi() {}
 
-    public void chiudi(){}
-
-    public void termina(){}
-
+    public void termina() {}
 }
