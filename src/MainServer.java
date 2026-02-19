@@ -8,13 +8,12 @@ public class MainServer {
         try {
             Server server = new Server(3241);
 
-            // MULTI CLIENT NON CONTEMPORANEO
             while (true) {
 
-                // CONNESSIONE CON IL CLIENT
+
                 server.attendi();
 
-                // CICLO PER SCAMBIARE PIU' MESSAGGI
+
                 while (true) {
 
                     String richiesta = server.leggi();
@@ -22,12 +21,12 @@ public class MainServer {
 
                     System.out.println("Ricevuto: " + richiesta);
 
-                    if (richiesta.equalsIgnoreCase("EXIT")) {
-                        server.scrivi("CIAO");
+                    if (richiesta.equalsIgnoreCase("addio")) {
+                        server.scrivi("ciao");
                         break;
                     }
 
-                    server.scrivi("RICEVUTO: " + richiesta.toUpperCase());
+                    server.scrivi("ricevuto : " + richiesta.toUpperCase());
                 }
 
                 server.chiudi();
